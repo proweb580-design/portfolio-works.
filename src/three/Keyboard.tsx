@@ -7,7 +7,6 @@ import { skillGrid, skills } from '../data'
 import { useStore } from '../store'
 import { getSectionProgress } from '../lib/scroll'
 import { canvasTexture, createKeycapGeometry, drawKeycap, TEXT_FONT } from './assets'
-import { thock } from './sound'
 import { clamp01, reducedMotion, smoothstep } from './motion'
 import BongoCat from './BongoCat'
 import { DESKTOP, MOBILE, TUMBLE } from './poses'
@@ -105,7 +104,6 @@ export default function Keyboard() {
       if (i < 0) i = Math.floor(Math.random() * list.length)
       press(i)
       useStore.getState().setActiveSkill(list[i].skill.id)
-      thock()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -134,7 +132,6 @@ export default function Keyboard() {
     e.stopPropagation()
     press(i, 0.2)
     useStore.getState().setActiveSkill(list[i].skill.id)
-    thock()
   }
 
   const target = useMemo(() => ({ pos: new THREE.Vector3(), rot: [0, 0, 0] as [number, number, number] }), [])
